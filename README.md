@@ -1,69 +1,96 @@
-# LNReader Helper — v17
+# v18
 
-Custom JavaScript for the LNReader app: a cleaner reading screen, a glass bottom bar, tap-to-translate and offline word levels.
+Custom JavaScript for [LNReader](https://github.com/LNReader/lnreader): instant translation inside the chapter, in many languages, built for reading web novels and learning English along the way.
 
+<p align="center"><img src="screenshots/bubble-word.jpg" width="360" alt="Bubble with the level and two meanings of one word"></p>
 
-## What’s new in v17
+## Features
 
-- **Offline word level (A1–C2):** translating a single word now shows its level. The level data is stored in the script, so it needs no internet. Translation itself is online.
-- **Side settings button hidden:** open the settings by tapping the glass bar at the bottom.
-- **Customizable bottom bar in full-screen mode:** change when it shows and how it looks.
-- **New gestures:** **double-tap** a word to translate it instantly. **Long-press** to show the app’s original reader menus.
+**Translation bubble**
+- Double tap a word to translate it. Drag the selection handles to translate a phrase or a whole sentence.
+- Shows up to two meanings, plus the word’s CEFR level (A1–C2) for English novels.
+- Tap the bubble to hear the text, long press for slow speech, double tap for the full panel.
+- Closes when you scroll or tap outside. Android’s Copy menu keeps working.
 
-## Translation
+<p align="center"><img src="screenshots/bubble-phrase.jpg" width="360" alt="Translation bubble under a selected passage"></p>
 
-![Translation panel](screenshots/translation.jpg)
+**Full panel**
+- Meanings grouped by part of speech, with a “Verb / Noun here” hint (English novels).
+- The whole sentence translated, with the best meaning in context marked when a match is found.
+- Level, definition and word origin where available.
+- Translate the paragraph or sentence, and listen at normal or slow speed.
 
-1. The double-tapped word, highlighted in the text.
-2. Offline word level badge.
-3. Online status dot.
-4. **Translate**, **Color** and **Edit** actions.
-5. Meanings grouped by part of speech (French in this example).
-6. Best meaning of the word in this sentence.
-7. Translate again, translate the whole paragraph, or listen to the word or paragraph.
+<p align="center"><img src="screenshots/full-panel.jpg" width="360" alt="Full translation panel"></p>
 
-The **Translate bar** settings tab controls auto-hide and its delay, theme, font, size, opacity and the online dot.
-
-## Bottom glass bar
-
-![Bottom bar](screenshots/bottom-bar.jpg)
-
-1. A small glass capsule showing battery, clock and chapter progress. Tap it to open the settings.
-
-- Fits its content instead of stretching across the screen.
-- Follows the light or dark theme when the frame color is **Auto**.
-- **Smart hide** (on by default): shows when you scroll up, and hides while you read.
-- The reading-time counter is off by default.
-
-## Bar settings
-
-![Bar settings](screenshots/settings.jpg)
-
-1. **Frame color:** Auto, Black, Gray or White.
-2. **Glass blur** and **side padding**.
-3. **Smart hide** on or off.
-4. **Open settings by tapping the bar**, which hides the ⚙ button.
-5. Move the bar to the top, hide single items, or hide the whole bar.
-
-Opening the settings first shows a short menu (font size, background strength, glass blur). **المزيد** (“More”) opens all the tabs.
-
-## Also changed
-
-- **Listen** reads the word or paragraph with Google’s online voice. It needs internet; the offline voice was removed.
-- Online translation into any language in the built-in list (**Language** tab). The default is Arabic.
-- Word coloring is off by default. It can be turned on in **Colors**, with a lock for each category.
-- Optional colored underline for words above your level (off by default).
-- Smaller minimum font size and item spacing for the bar.
-- **Softhand** reading font.
-- Removed the **Chapter** tab and the built-in term dictionary.
+**Reading**
+- Appearance: line height, spacing, warm filter, dimming, justified text, AMOLED black.
+- A small bottom bar with battery, clock and chapter progress.
+- Optional custom font.
 
 ## Installation
 
-1. In LNReader, open the reader’s **Custom JavaScript** setting.
-2. Paste `lnreader-v17-1-levels.js` first.
-3. Paste `lnreader-v17-2-Main.js` after it.
-4. Reopen the chapter.
+LNReader limits the size of each custom JS file, so the mod comes in two. Add them in LNReader’s custom JavaScript setting **in this order**:
 
-## Support
+1. `lnreader-1-levels.js` (word levels and font)
+2. `lnreader-2-main.js` (the mod)
 
-If you find this script useful, consider giving the repo a **Star**! Bug reports and feature requests are welcome in the **Issues** tab.
+Word levels need a recent Android WebView (version 80 or newer).
+
+## Settings
+
+Open them with the ⚙ button at the edge of the page.
+
+| Language | Appearance |
+|---|---|
+| <img src="screenshots/settings-language.jpg" width="300" alt="Language settings"> | <img src="screenshots/settings-appearance.jpg" width="300" alt="Appearance settings"> |
+
+| Features | Translation panel |
+|---|---|
+| <img src="screenshots/settings-features.jpg" width="300" alt="Feature settings"> | <img src="screenshots/settings-translation.jpg" width="300" alt="Translation panel settings"> |
+
+| Bottom bar | Bottom bar, more options |
+|---|---|
+| <img src="screenshots/settings-bar.jpg" width="300" alt="Bottom bar settings"> | <img src="screenshots/settings-bar-more.jpg" width="300" alt="More bottom bar settings"> |
+
+### Keeping your settings
+
+The app may not keep settings after it is closed. To make them permanent, go to **⚙ → Dictionary → Copy ALL settings as code** and paste the result over the two lines `var PRESET` and `var USER_PRESET` at the top of `lnreader-2-main.js`.
+
+## Using your own font
+
+The built-in font is Patrick Hand. Turn it on or off in **⚙ → Appearance → Custom font**.
+
+Want a different one? Send `lnreader-2-main.js` to [Claude](https://claude.ai) together with your font file and ask it to embed the font. Only use fonts whose license allows it.
+
+## Good to know
+
+- Translation needs an internet connection. Selected text is sent to Google Translate (unofficial free endpoint), with MyMemory as a fallback for short text. Such services can be slow or unavailable at times.
+- Definitions and word origins come from free online dictionaries, for English only.
+- Machine translation can be wrong, especially with names and novel terms.
+
+## Credits
+
+Word levels (merged and reformatted), via [openlanguageprofiles/olp-en-cefrj](https://github.com/openlanguageprofiles/olp-en-cefrj):
+
+- A1–B2: *The CEFR-J Wordlist Version 1.5*, compiled by Yukio Tono, Tokyo University of Foreign Studies ([cefr-j.org](http://www.cefr-j.org/download.html)).
+- C1–C2: *Octanove Vocabulary Profile C1/C2 (ver 1.0)* by Octanove Labs, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Font:
+
+[Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand) © 2012 Patrick Wagesreiter, SIL Open Font License 1.1 (see `OFL.txt`).
+
+---
+
+<div dir="rtl">
+
+## بالعربي
+
+مود JavaScript لتطبيق LNReader بيترجم جوه الفصل لأي لغة تختارها.
+
+- **ضغطتين على كلمة:** فقاعة فيها الترجمة ومستوى الكلمة. اسحب التحديد علشان تترجم جملة.
+- **على الفقاعة:** ضغطة للنطق، ومطولة للنطق البطيء، وضغطتين للشاشة الكاملة.
+- **التركيب:** ضيف <code>lnreader-1-levels.js</code> الأول، وبعده <code>lnreader-2-main.js</code>.
+- **لغة الترجمة:** من ⚙ ثم Language.
+- **خط خاص بيك:** ابعت <code>lnreader-2-main.js</code> لـ Claude مع ملف الخط، وهيضيفه في ثواني. استخدم خط رخصته تسمح بكده.
+
+</div>
