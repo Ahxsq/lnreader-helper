@@ -1,4 +1,4 @@
-# v18
+# LNReader Helper (v18)
 
 Custom JavaScript for [LNReader](https://github.com/LNReader/lnreader): instant translation inside the chapter, in many languages, built for reading web novels and learning English along the way.
 
@@ -38,7 +38,7 @@ Word levels need a recent Android WebView (version 80 or newer).
 
 ## Settings
 
-Open them with the ⚙ button at the edge of the page.
+Open them with the ⚙ button at the edge of the page. Choose your translation language in **⚙ → Language**.
 
 | Language | Appearance |
 |---|---|
@@ -78,19 +78,3 @@ Word levels (merged and reformatted), via [openlanguageprofiles/olp-en-cefrj](ht
 Font:
 
 [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand) © 2012 Patrick Wagesreiter, SIL Open Font License 1.1 (see `OFL.txt`).
-
----
-
-<div dir="rtl">
-
-## بالعربي
-
-مود JavaScript لتطبيق LNReader بيترجم جوه الفصل لأي لغة تختارها.
-
-- **ضغطتين على كلمة:** فقاعة فيها الترجمة ومستوى الكلمة. اسحب التحديد علشان تترجم جملة.
-- **على الفقاعة:** ضغطة للنطق، ومطولة للنطق البطيء، وضغطتين للشاشة الكاملة.
-- **التركيب:** ضيف <code>lnreader-1-levels.js</code> الأول، وبعده <code>lnreader-2-main.js</code>.
-- **لغة الترجمة:** من ⚙ ثم Language.
-- **خط خاص بيك:** ابعت <code>lnreader-2-main.js</code> لـ Claude مع ملف الخط، وهيضيفه في ثواني. استخدم خط رخصته تسمح بكده.
-
-</div>
