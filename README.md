@@ -60,7 +60,7 @@ The app may not keep settings after it is closed. To make them permanent, go to 
 
 The built-in font is Patrick Hand. Turn it on or off in **⚙ → Appearance → Custom font**.
 
-Want a different one? Send `lnreader-2-main.js` to [Claude](https://claude.ai) together with your font file and ask it to embed the font. Only use fonts whose license allows it.
+Want a different one? Send `lnreader-1-levels.js` to Claude together with your font file and ask it to replace the built-in font. Only use fonts whose license allows it.
 
 ## Good to know
 
